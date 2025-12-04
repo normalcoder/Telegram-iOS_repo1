@@ -70,6 +70,32 @@ final class TabBarControllerNode: ASDisplayNode {
     private var isUpdateRequested: Bool = false
     private var isChangingSelectedIndex: Bool = false
     
+//    func updateLensSceneSnapshot() {
+//        if let tabBarComponentView = self.tabBarView.view as? TabBarComponent.View {
+//            tabBarComponentView.lensRenderer.updateScene()
+//        }
+//    }
+    
+    private var pendingSceneSnapshot: DispatchWorkItem?
+
+    func scheduleLensSceneSnapshot() {
+        guard let tabBarView = self.tabBarView.view as? TabBarComponent.View else {
+            return
+        }
+        guard tabBarView.isLensInitilized else {
+            return
+        }
+
+        self.pendingSceneSnapshot?.cancel()
+        let work = DispatchWorkItem { [weak tabBarView] in
+            tabBarView?.lensRenderer.updateScene()
+        }
+        self.pendingSceneSnapshot = work
+
+        DispatchQueue.main.async(execute: work)
+    }
+
+
     func setCurrentControllerNode(_ node: ASDisplayNode?) -> () -> Void {
         guard node !== self.currentControllerNode else {
             return {}
@@ -236,12 +262,19 @@ final class TabBarControllerNode: ASDisplayNode {
             environment: {},
             containerSize: CGSize(width: params.layout.size.width - sideInset * 2.0, height: 100.0)
         )
-        let tabBarFrame = CGRect(origin: CGPoint(x: floor((params.layout.size.width - tabBarSize.width) * 0.5), y: params.layout.size.height - (self.tabBarHidden ? 0.0 : (tabBarSize.height + bottomInset))), size: tabBarSize)
         
+        let tabBarOffsetY: CGFloat = -1.0
+
+        let baseTabBarFrame = CGRect(origin: CGPoint(x: floor((params.layout.size.width - tabBarSize.width) * 0.5), y: params.layout.size.height - (self.tabBarHidden ? 0.0 : (tabBarSize.height + bottomInset))), size: tabBarSize)
+        
+        let tabBarFrame = baseTabBarFrame.offsetBy(dx: 0.0, dy: tabBarOffsetY)
+
         if let tabBarComponentView = self.tabBarView.view {
             if tabBarComponentView.superview == nil {
                 self.view.addSubview(tabBarComponentView)
             }
+            (tabBarComponentView as? TabBarComponent.View)?.sceneSourceView = self.currentControllerNode?.view
+            
             transition.updateFrame(view: tabBarComponentView, frame: tabBarFrame)
             transition.updateAlpha(layer: tabBarComponentView.layer, alpha: params.toolbar == nil ? 1.0 : 0.0)
         }

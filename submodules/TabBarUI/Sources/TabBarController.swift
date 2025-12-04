@@ -288,16 +288,21 @@ open class TabBarControllerImpl: ViewController, TabBarController {
             
             let commit = self.tabBarControllerNode.setCurrentControllerNode(currentController.displayNode)
             if animated {
-                currentController.view.layer.animateScale(from: transitionScale, to: 1.0, duration: 0.15, delay: 0.1, timingFunction: kCAMediaTimingFunctionSpring)
+                currentController.view.layer.animateScale(from: transitionScale, to: 1.0, duration: 0.15, delay: 0.1, timingFunction: kCAMediaTimingFunctionSpring, completion: { _ in
+                    
+//                    self.tabBarControllerNode.scheduleLensSceneSnapshot()
+                })
                 currentController.view.layer.allowsGroupOpacity = true
                 currentController.view.layer.animateAlpha(from: 0.0, to: 1.0, duration: 0.1, completion: { completed in
                     if completed {
                         currentController.view.layer.allowsGroupOpacity = false
                     }
                     commit()
+                    
                 })
             } else {
                 commit()
+//                self.tabBarControllerNode.scheduleLensSceneSnapshot()
             }
             currentController.didMove(toParent: self)
 
@@ -308,6 +313,11 @@ open class TabBarControllerImpl: ViewController, TabBarController {
         if let layout = self.validLayout {
             self.containerLayoutUpdated(layout, transition: .immediate)
         }
+        
+//        DispatchQueue.main.async { [weak self] in
+//            self?.tabBarControllerNode.updateLensSceneSnapshot()
+//        }
+//        tabBarControllerNode.updateLensSceneSnapshot()
     }
     
     public func updateLayout(transition: ContainedViewLayoutTransition = .immediate) {
@@ -333,6 +343,11 @@ open class TabBarControllerImpl: ViewController, TabBarController {
             
             currentController.containerLayoutUpdated(updatedLayout, transition: transition)
         }
+        
+//        DispatchQueue.main.async { [weak self] in
+//            self?.tabBarControllerNode.updateLensSceneSnapshot()
+//        }
+
     }
     
     public func updateControllerLayout(controller: ViewController) {
