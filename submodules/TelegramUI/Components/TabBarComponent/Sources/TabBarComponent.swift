@@ -1962,8 +1962,10 @@ public final class TabBarLensRenderer: NSObject, MTKViewDelegate {
         self.commandQueue = device.makeCommandQueue()!
         
         // pipeline
-        let library = device.makeDefaultLibrary()!
-        
+        let path = Bundle(for: TabBarLensRenderer.self).path(forResource: "TabBarComponentBundle", ofType: "bundle")
+        let bundle = Bundle(path: path!)!
+        let library = try! device.makeDefaultLibrary(bundle: bundle)
+
 //        let options = MTLCompileOptions()
 //        // options.fastMathEnabled = true
 //        let library = try! device.makeLibrary(source: ShadersSource.msl, options: options)
