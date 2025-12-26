@@ -131,41 +131,41 @@ public final class TabBarComponent: Component {
             self.contextGestureContainerView.isGestureEnabled = true
             
             if #available(iOS 26.0, *) {
-                self.nativeTabBar = nil
+//                self.nativeTabBar = nil
                 
-//                // native tab bar
-//                let nativeTabBar = UITabBar()
-//                self.nativeTabBar = nativeTabBar
-//                
-//                let itemFont = Font.semibold(10.0)
-//                let itemColor: UIColor = .clear
-//                
-//                nativeTabBar.traitOverrides.verticalSizeClass = .unspecified
-//                nativeTabBar.traitOverrides.horizontalSizeClass = .unspecified
-//                nativeTabBar.standardAppearance.stackedLayoutAppearance.normal.titleTextAttributes = [
-//                    .foregroundColor: itemColor,
-//                    .font: itemFont
-//                ]
-//                nativeTabBar.standardAppearance.stackedLayoutAppearance.selected.titleTextAttributes = [
-//                    .foregroundColor: itemColor,
-//                    .font: itemFont
-//                ]
-//                nativeTabBar.standardAppearance.inlineLayoutAppearance.normal.titleTextAttributes = [
-//                    .foregroundColor: itemColor,
-//                    .font: itemFont
-//                ]
-//                nativeTabBar.standardAppearance.inlineLayoutAppearance.selected.titleTextAttributes = [
-//                    .foregroundColor: itemColor,
-//                    .font: itemFont
-//                ]
-//                nativeTabBar.standardAppearance.compactInlineLayoutAppearance.normal.titleTextAttributes = [
-//                    .foregroundColor: itemColor,
-//                    .font: itemFont
-//                ]
-//                nativeTabBar.standardAppearance.compactInlineLayoutAppearance.selected.titleTextAttributes = [
-//                    .foregroundColor: itemColor,
-//                    .font: itemFont
-//                ]
+                // native tab bar
+                let nativeTabBar = UITabBar()
+                self.nativeTabBar = nativeTabBar
+                
+                let itemFont = Font.semibold(10.0)
+                let itemColor: UIColor = .clear
+                
+                nativeTabBar.traitOverrides.verticalSizeClass = .unspecified
+                nativeTabBar.traitOverrides.horizontalSizeClass = .unspecified
+                nativeTabBar.standardAppearance.stackedLayoutAppearance.normal.titleTextAttributes = [
+                    .foregroundColor: itemColor,
+                    .font: itemFont
+                ]
+                nativeTabBar.standardAppearance.stackedLayoutAppearance.selected.titleTextAttributes = [
+                    .foregroundColor: itemColor,
+                    .font: itemFont
+                ]
+                nativeTabBar.standardAppearance.inlineLayoutAppearance.normal.titleTextAttributes = [
+                    .foregroundColor: itemColor,
+                    .font: itemFont
+                ]
+                nativeTabBar.standardAppearance.inlineLayoutAppearance.selected.titleTextAttributes = [
+                    .foregroundColor: itemColor,
+                    .font: itemFont
+                ]
+                nativeTabBar.standardAppearance.compactInlineLayoutAppearance.normal.titleTextAttributes = [
+                    .foregroundColor: itemColor,
+                    .font: itemFont
+                ]
+                nativeTabBar.standardAppearance.compactInlineLayoutAppearance.selected.titleTextAttributes = [
+                    .foregroundColor: itemColor,
+                    .font: itemFont
+                ]
             } else {
                 self.nativeTabBar = nil
             }
@@ -851,11 +851,11 @@ public final class TabBarComponent: Component {
 
             self.state?.updated()
             
-//            if #available(iOS 26.0, *) {
-//            } else {
+            if #available(iOS 26.0, *) {
+            } else {
                 initLens()
                 startDisplayLink()
-//            }
+            }
         }
         
         public var isLensInitilized = false
