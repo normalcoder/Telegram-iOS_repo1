@@ -1,4 +1,36 @@
 load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+load(
+    "@build_bazel_rules_apple//apple:resources.bzl",
+    "apple_resource_bundle",
+)
+load("//build-system/bazel-utils:plist_fragment.bzl", "plist_fragment")
+
+filegroup(
+    name = "TabBarComponentMetalResources",
+    srcs = [
+        "Sources/Shaders.metal",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+plist_fragment(
+    name = "TabBarComponentBundleInfoPlist",
+    extension = "plist",
+    template = """
+    <key>CFBundleIdentifier</key>
+    <string>org.telegram.TabBarComponent</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleName</key>
+    <string>TabBarComponent</string>
+    """
+)
+
+apple_resource_bundle(
+    name = "TabBarComponentBundle",
+    infoplists = [":TabBarComponentBundleInfoPlist"],
+    resources = [":TabBarComponentMetalResources"],
+)
 
 swift_library(
     name = "TabBarComponent",
@@ -8,6 +40,9 @@ swift_library(
     ]),
     copts = [
         "-warnings-as-errors",
+    ],
+    data = [
+        ":TabBarComponentBundle",
     ],
     deps = [
         "//submodules/Display",
